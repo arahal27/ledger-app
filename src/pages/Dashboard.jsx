@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import PlaidLink from './PlaidLink'
 import { supabase } from '../lib/supabase'
 
 const CATS_EXP = ['Food & dining','Transport','Housing','Utilities','Healthcare','Entertainment','Shopping','Business','Education','Other']
@@ -78,6 +79,7 @@ export default function Dashboard({ session }) {
 
           {/* OVERVIEW */}
           {tab === 'overview' && <>
+  <PlaidLink session={session} onSuccess={fetchTransactions} />
             <div style={s.kpiRow}>
               <div style={s.kpi}><div style={s.kpiLabel}>Total income</div><div style={s.kpiVal('#3B6D11')}>{fmt(totalInc)}</div></div>
               <div style={s.kpi}><div style={s.kpiLabel}>Total expenses</div><div style={s.kpiVal('#A32D2D')}>{fmt(totalExp)}</div></div>
